@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nyxis Servicios e Ingeniería – Soluciones Innovadoras con Propósito</title>
+  <meta name="description"
+    content="Ingeniería moderna en Electricidad, Instrumentación y Comunicaciones. Proyectos para minería, industria y sector habitacional con foco en seguridad, eficiencia y sostenibilidad." />
+  <link rel="icon" type="image/png" href="assets/images/isotipo-nyxis.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            nyxred: '#ef2024',
+            nyxgray: '#4d4f4e',
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(0,0,0,0.10)',
+          },
+          animation: {
+            'spin-slow': 'spin 10s linear infinite'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Prefer reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-800 dark:bg-neutral-900 dark:text-neutral-100">
+  <!-- Skip link -->
+  <a href="#contenido"
+    class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-nyxred text-white px-3 py-2 rounded">Saltar
+    al contenido</a>
+
+  <!-- Navbar -->
+  <header id="navbar"
+    class="sticky top-0 z-50 nav-blur bg-white/80 dark:bg-neutral-900/80 border-b border-neutral-200/60 dark:border-neutral-800/60">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Principal">
+      <a href="#inicio" class="flex items-center gap-3" aria-label="Ir al inicio">
+        <img src="assets/images/logo-nyxis.png" alt="Logo Nyxis" class="h-14 w-auto block dark:hidden" />
+        <img src="assets/images/logo-nyxis-white.png" alt="Logo Nyxis blanco" class="h-14 w-auto hidden dark:block" />
+      </a>
+      <button id="btnMenu"
+        class="md:hidden inline-flex items-center justify-center h-12 w-12 rounded-full text-neutral-900 dark:text-neutral-50 bg-white/90 dark:bg-neutral-800/90 ring-1 ring-neutral-300/80 dark:ring-neutral-600/70 hover:bg-white dark:hover:bg-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyxred transition relative"
+        aria-controls="menuMobile" aria-expanded="false" aria-label="Abrir menú">
+        <!-- Icon burger (lineal y accesible) -->
+        <svg data-icon="burger" xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 transition-transform transition-opacity duration-200 ease-out absolute" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <!-- Icon close (X) -->
+        <svg data-icon="close" xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 transition-transform transition-opacity duration-200 ease-out absolute opacity-0 -rotate-90"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <ul id="menu" class="hidden md:flex items-center gap-6 font-medium">
+        <li><a class="hover:text-nyxred flex items-center gap-1.5" href="#inicio">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-nyxred" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12L12 5l7 7" />
+              <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+            </svg>
+            Inicio
+          </a></li>
+        <li><a class="hover:text-nyxred flex items-center gap-1.5" href="#especialidades">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-nyxred" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            Especialidades
+          </a></li>
+        <li><a class="hover:text-nyxred flex items-center gap-1.5" href="#por-que">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-nyxred" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            ¿Por qué Nyxis?
+          </a></li>
+        <li><a class="hover:text-nyxred flex items-center gap-1.5" href="#servicios">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-nyxred" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Servicios
+          </a></li>
+        <li><a class="hover:text-nyxred flex items-center gap-1.5" href="#galeria">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-nyxred" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2 1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Galería
+          </a></li>
+        <li><a class="hover:text-nyxred flex items-center gap-1.5" href="#contacto">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-nyxred" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Contacto
+          </a></li>
+        <li>
+          <button id="toggleTheme"
+            class="inline-flex items-center gap-3 px-3 py-1.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-nyxred"
+            role="switch" aria-checked="false">
+            <span class="sr-only">Cambiar modo</span>
+            <div class="flex items-center gap-2">
+              <svg class="h-5 w-5 text-nyxred block dark:hidden" xmlns="http://www.w3.org/2000/svg" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0-1.414-1.414M7.05 7.05 5.636 5.636M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
+              </svg>
+              <svg class="h-5 w-5 text-nyxred hidden dark:block" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                viewBox="0 0 24 24">
+                <path d="M21.64 13.04A9 9 0 1 1 10.96 2.36 7 7 0 1 0 21.64 13.04z" />
+              </svg>
+            </div>
+            <span
+              class="relative inline-flex h-7 w-14 items-center rounded-full bg-neutral-300 dark:bg-nyxred/60 transition-colors duration-250 ease-out">
+              <span
+                class="inline-block h-6 w-6 transform rounded-full bg-white dark:bg-neutral-200 shadow ring-1 ring-neutral-300/70 dark:ring-nyxred/50 transition-transform duration-250 ease-out translate-x-0 dark:translate-x-7"></span>
+            </span>
+          </button>
+        </li>
+
+      </ul>
+    </nav>
+    <!-- Mobile menu -->
+    <div id="menuMobile"
+      class="md:hidden hidden fixed inset-x-0 top-16 z-40 bg-white dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800 transform transition ease-out duration-200 opacity-0 -translate-y-2 will-change-transform"
+      role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1">
+      <ul class="px-4 py-3 space-y-2">
+        <li><a class="block py-2 hover:text-nyxred flex items-center gap-2" href="#inicio">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-nyxred" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12L12 5l7 7" />
+              <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+            </svg>
+            Inicio
+          </a></li>
+        <li><a class="block py-2 hover:text-nyxred flex items-center gap-2" href="#especialidades">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-nyxred" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            Especialidades
+          </a></li>
+        <li><a class="block py-2 hover:text-nyxred flex items-center gap-2" href="#por-que">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-nyxred" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            ¿Por qué Nyxis?
+          </a></li>
+        <li><a class="block py-2 hover:text-nyxred flex items-center gap-2" href="#servicios">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-nyxred" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Servicios
+          </a></li>
+        <li><a class="block py-2 hover:text-nyxred flex items-center gap-2" href="#galeria">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-nyxred" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2 1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Galería
+          </a></li>
+        <li><a class="block py-2 hover:text-nyxred flex items-center gap-2" href="#contacto">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-nyxred" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Contacto
+          </a></li>
+        <li class="pt-2 mt-2 border-t border-neutral-200 dark:border-neutral-800">
+          <button id="mobileToggleTheme"
+            class="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-nyxred"
+            role="switch" aria-checked="false">
+            <div class="flex items-center gap-2">
+              <!-- Sol/Luna como en desktop -->
+              <svg class="h-5 w-5 text-nyxred block dark:hidden" xmlns="http://www.w3.org/2000/svg" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0-1.414-1.414M7.05 7.05 5.636 5.636M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
+              </svg>
+              <svg class="h-5 w-5 text-nyxred hidden dark:block" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                viewBox="0 0 24 24">
+                <path d="M21.64 13.04A9 9 0 1 1 10.96 2.36 7 7 0 1 0 21.64 13.04z" />
+              </svg>
+              <span id="mobileThemeText" class="text-sm">Modo oscuro</span>
+            </div>
+            <!-- Switch moderno -->
+            <span
+              class="relative inline-flex h-6 w-12 items-center rounded-full bg-neutral-200 dark:bg-neutral-700 transition-colors">
+              <span
+                class="inline-block h-5 w-5 transform rounded-full bg-white dark:bg-neutral-200 shadow ring-1 ring-neutral-300/70 dark:ring-neutral-600/60 transition-transform translate-x-0 dark:translate-x-6"></span>
+            </span>
+          </button>
+        </li>
+
+      </ul>
+    </div>
+    <!-- Backdrop for mobile menu -->
+    <div id="menuBackdrop" class="md:hidden hidden fixed inset-0 z-30 bg-black/40"></div>
+  </header>
+
+  <main id="contenido">
+    <!-- Hero -->
+    <section id="inicio" class="relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-nyxred/10 via-transparent to-transparent dark:from-nyxred/20 pointer-events-none z-0">
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <span
+            class="inline-flex items-center gap-2 text-sm font-medium px-3 py-1 rounded-full bg-nyxred/10 text-nyxred ring-1 ring-nyxred/20">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" />
+            </svg>
+            Soluciones Innovadoras con Propósito
+          </span>
+          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">
+            Nyxis Servicios e Ingeniería
+            <span class="block text-nyxred">Electricidad, Instrumentación y Comunicaciones</span>
+          </h1>
+          <p class="text-lg leading-relaxed text-neutral-700 dark:text-neutral-300">Creamos proyectos que integran
+            tecnología, seguridad y eficiencia energética para empresas del sector minero, industrial y habitacional.
+            Nuestro compromiso es claro: ofrecer resultados de alta calidad, con la mirada puesta en el futuro.</p>
+          <p class="font-medium">Conecta innovación, confianza y experiencia en cada proyecto.</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://wa.me/56934589015?text=Hola%20%F0%9F%98%8A%20gracias%20por%20escribir%20a%20Nyxis.%20%C2%BFC%C3%B3mo%20podemos%20ayudarte%3F" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-nyxred text-white px-5 py-3 rounded-lg shadow-soft hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-nyxred cursor-pointer">
+              Agenda tu cita hoy mismo
+
+            </a>
+            <button id="btnHeroGaleria" type="button"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-neutral-400 dark:focus-visible:ring-neutral-600 cursor-pointer">Ver
+              trabajos</button>
+          </div>
+          <!-- Highlights -->
+          <dl class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-6" aria-label="Destacados">
+            <div class="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800">
+              <dt class="text-sm text-neutral-600 dark:text-neutral-400">Años de experiencia</dt>
+              <dd class="text-2xl font-bold">10+</dd>
+            </div>
+            <div class="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800">
+              <dt class="text-sm text-neutral-600 dark:text-neutral-400">Proyectos entregados</dt>
+              <dd class="text-2xl font-bold">120+</dd>
+            </div>
+            <div class="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800">
+              <dt class="text-sm text-neutral-600 dark:text-neutral-400">Industria / Hogar</dt>
+              <dd class="text-2xl font-bold">Mixto</dd>
+            </div>
+            <div class="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800">
+              <dt class="text-sm text-neutral-600 dark:text-neutral-400">Región</dt>
+              <dd class="text-2xl font-bold">Chile</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="lg:col-span-5">
+          <div
+            class="relative bg-neutral-50 dark:bg-neutral-800 rounded-2xl p-8 ring-1 ring-neutral-200 dark:ring-neutral-700 shadow-soft">
+            <img src="assets/images/isotipo-nyxis.png" alt="Isotipo Nyxis"
+              class="w-32 h-32 mx-auto mb-4 block dark:hidden animate-spin-slow" />
+            <img src="assets/images/isotipo-nyxis-white.png" alt="Isotipo Nyxis blanco"
+              class="w-32 h-32 mx-auto mb-4 hidden dark:block animate-spin-slow" />
+            <p class="text-center text-neutral-600 dark:text-neutral-300">“Servicios de instalación y mantencion de
+              aires acondicionados, instalaciones fotovoltaicas on grid y off grid, instalaciones eléctricas y servicio
+              de ingeniería.”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Especialidades -->
+    <section id="especialidades" class="py-16 lg:py-24 bg-neutral-50 dark:bg-neutral-900/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <header class="mb-10 text-center">
+          <h2 class="text-3xl font-bold">Nuestras Áreas de Expertise</h2>
+          <p class="mt-3 text-neutral-600 dark:text-neutral-300">Transformamos la ingeniería en soluciones inteligentes,
+            seguras y sostenibles.</p>
+        </header>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article
+            class="p-6 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:shadow-soft transition">
+            <div class="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/20 flex items-center justify-center mb-4"
+              aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-nyxred" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" />
+              </svg>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Electricidad Industrial y Habitacional</h3>
+            <p class="text-neutral-600 dark:text-neutral-300">Diseño, instalación y mantenimiento con estándares de
+              seguridad y eficiencia.</p>
+          </article>
+          <article
+            class="p-6 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:shadow-soft transition">
+            <div class="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/20 flex items-center justify-center mb-4"
+              aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-nyxred" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Instrumentación y Control</h3>
+            <p class="text-neutral-600 dark:text-neutral-300">Automatización que optimiza procesos y garantiza precisión
+              operativa.</p>
+          </article>
+          <article
+            class="p-6 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:shadow-soft transition">
+            <div class="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/20 flex items-center justify-center mb-4"
+              aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-nyxred" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M8.684 3.293a1 1 0 01.897-.25l8 2a1 1 0 01.7.955v11.5a1 1 0 01-.7.955l-8 2a1 1 0 01-1.19-1.19l2-8a1 1 0 01.25-.897l5-5z" />
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M4 6h.01v.01H4V6zm0 4h.01v.01H4V10zm0 4h.01v.01H4V14z" />
+              </svg>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Telecomunicaciones y Redes</h3>
+            <p class="text-neutral-600 dark:text-neutral-300">Infraestructura moderna para datos, fibra óptica y
+              conectividad confiable.</p>
+          </article>
+          <article
+            class="p-6 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:shadow-soft transition">
+            <div class="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/20 flex items-center justify-center mb-4"
+              aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-nyxred" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Energías Renovables</h3>
+            <p class="text-neutral-600 dark:text-neutral-300">Proyectos fotovoltaicos On/Off-Grid con ahorro y
+              sostenibilidad.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Por qué elegirnos -->
+    <section id="por-que" class="py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <h2 class="text-3xl font-bold mb-4">Tecnología, confianza y servicio personalizado</h2>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3"><span class="mt-1 text-nyxred">✔</span> Más de 10 años de experiencia en
+              soluciones eléctricas e industriales.</li>
+            <li class="flex items-start gap-3"><span class="mt-1 text-nyxred">✔</span> Equipo técnico certificado en
+              seguridad e instrumentación avanzada.</li>
+            <li class="flex items-start gap-3"><span class="mt-1 text-nyxred">✔</span> Compromiso con prácticas
+              sostenibles que benefician al entorno.</li>
+            <li class="flex items-start gap-3"><span class="mt-1 text-nyxred">✔</span> Acompañamiento integral desde la
+              planificación hasta la ejecución.</li>
+          </ul>
+          <p class="mt-6 text-neutral-700 dark:text-neutral-300">En Nyxis creemos que la tecnología debe servir al
+            progreso humano. Servicios de instalación y mantención de aires acondicionados, instalaciones fotovoltaicas
+            on grid y off grid, instalaciones eléctricas y servicio de ingeniería</p>
+        </div>
+        <div class="grid grid-cols-2 gap-6">
+          <!-- Tarjeta: Tablero Eléctrico - Minería -->
+          <div
+            class="group relative aspect-[4/3] rounded-xl overflow-hidden shadow-soft ring-1 ring-neutral-200/70 dark:ring-neutral-800/70 transition-all duration-250 hover:shadow-[0_0_24px_rgba(239,32,36,0.18)]">
+            <img src="assets/gallery/empalmes/empalmes-3.jpg" alt="Tablero eléctrico en faena"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              loading="lazy" decoding="async">
+            <div class="absolute inset-0 bg-gradient-to-br from-nyxred/70 via-nyxred/30 to-neutral-900/70"></div>
+            <div class="absolute inset-0 flex items-center justify-center p-4">
+              <p class="text-white text-center font-medium drop-shadow">Tablero Eléctrico - Minería</p>
+            </div>
+          </div>
+          <!-- Tarjeta: Panel Fotovoltaico - On-Grid -->
+          <div
+            class="group relative aspect-[4/3] rounded-xl overflow-hidden shadow-soft ring-1 ring-neutral-200/70 dark:ring-neutral-800/70 transition-all duration-250 hover:shadow-[0_0_24px_rgba(239,32,36,0.18)]">
+            <img src="assets/gallery/instalaciones-fv/instalacion-fv-3.jpg" alt="Panel fotovoltaico on-grid"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              loading="lazy" decoding="async">
+            <div class="absolute inset-0 bg-gradient-to-br from-nyxred/70 via-nyxred/30 to-neutral-900/70"></div>
+            <div class="absolute inset-0 flex items-center justify-center p-4">
+              <p class="text-white text-center font-medium drop-shadow">Panel Fotovoltaico - On-Grid</p>
+            </div>
+          </div>
+          <!-- Tarjeta: Fibra Óptica y Redes -->
+          <div
+            class="group relative aspect-[4/3] rounded-xl overflow-hidden shadow-soft ring-1 ring-neutral-200/70 dark:ring-neutral-800/70 transition-all duration-250 hover:shadow-[0_0_24px_rgba(239,32,36,0.18)]">
+            <img src="assets/gallery/aires-acondicionados-data-center-huechun/aire-huechun-2.jpg"
+              alt="Infraestructura de data center y redes"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              loading="lazy" decoding="async">
+            <div class="absolute inset-0 bg-gradient-to-br from-nyxred/70 via-nyxred/30 to-neutral-900/70"></div>
+            <div class="absolute inset-0 flex items-center justify-center p-4">
+              <p class="text-white text-center font-medium drop-shadow">Fibra Óptica y Redes</p>
+            </div>
+          </div>
+          <!-- Tarjeta: Instrumentación y Control -->
+          <div
+            class="group relative aspect-[4/3] rounded-xl overflow-hidden shadow-soft ring-1 ring-neutral-200/70 dark:ring-neutral-800/70 transition-all duration-250 hover:shadow-[0_0_24px_rgba(239,32,36,0.18)]">
+            <img src="assets/gallery/transferencia-automatica/transferencia-3.jpg"
+              alt="Panel de control e instrumentación"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              loading="lazy" decoding="async">
+            <div class="absolute inset-0 bg-gradient-to-br from-nyxred/70 via-nyxred/30 to-neutral-900/70"></div>
+            <div class="absolute inset-0 flex items-center justify-center p-4">
+              <p class="text-white text-center font-medium drop-shadow">Instrumentación y Control</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios destacados -->
+    <section id="servicios" class="py-16 lg:py-24 bg-neutral-50 dark:bg-neutral-900/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <header class="mb-10 text-center">
+          <h2 class="text-3xl font-extrabold tracking-tight">Servicios Destacados</h2>
+          <p class="mt-3 text-neutral-600 dark:text-neutral-300">Lo que hacemos, lo hacemos bien.</p>
+        </header>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article
+            class="group p-7 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/85 backdrop-blur-sm transition-all duration-250 hover:-translate-y-1 hover:shadow-soft hover:border-nyxred/60 focus-within:ring-2 focus-within:ring-nyxred">
+            <div class="flex items-center gap-3 mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-nyxred" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" />
+              </svg>
+              <h3 class="font-bold tracking-tight text-lg leading-tight">Aumento de Potencias y Empalmes</h3>
+            </div>
+            <p class="text-neutral-700 dark:text-neutral-300">Seguridad, precisión y cumplimiento normativo en cada
+              conexión.</p>
+          </article>
+          <article
+            class="group p-7 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/85 backdrop-blur-sm transition-all duration-250 hover:-translate-y-1 hover:shadow-soft hover:border-nyxred/60 focus-within:ring-2 focus-within:ring-nyxred">
+            <div class="flex items-center gap-3 mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-nyxred" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M3.6 9a9 9 0 1 1 0 6" />
+              </svg>
+              <h3 class="font-bold tracking-tight text-lg leading-tight">Sistemas Fotovoltaicos On-Grid</h3>
+            </div>
+            <p class="text-neutral-700 dark:text-neutral-300">Energía limpia y estable integrada a la red eléctrica.</p>
+          </article>
+          <article
+            class="group p-7 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/85 backdrop-blur-sm transition-all duration-250 hover:-translate-y-1 hover:shadow-soft hover:border-nyxred/60 focus-within:ring-2 focus-within:ring-nyxred">
+            <div class="flex items-center gap-3 mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-nyxred" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 5h6v6H3zM15 5h6v6h-6zM9 13h6v6H9z" />
+              </svg>
+              <h3 class="font-bold tracking-tight text-lg leading-tight">Mantenimiento Preventivo/Correctivo</h3>
+            </div>
+            <p class="text-neutral-700 dark:text-neutral-300">Diagnóstico, monitoreo y soporte con enfoque proactivo.
+            </p>
+          </article>
+          <article
+            class="group p-7 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/85 backdrop-blur-sm transition-all duration-250 hover:-translate-y-1 hover:shadow-soft hover:border-nyxred/60 focus-within:ring-2 focus-within:ring-nyxred">
+            <div class="flex items-center gap-3 mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-nyxred" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7h18M7 3v8m10-8v8M5 21h14l-2-6H7z" />
+              </svg>
+              <h3 class="font-bold tracking-tight text-lg leading-tight">Proyectos Llave en Mano</h3>
+            </div>
+            <p class="text-neutral-700 dark:text-neutral-300">Desde la ingeniería conceptual a la puesta en marcha.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Misión y Visión -->
+    <section id="mision" class="py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10">
+        <div
+          class="group relative p-8 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/85 backdrop-blur-sm shadow-soft transition-all duration-250 hover:-translate-y-1 hover:border-nyxred/50 hover:shadow-[0_0_24px_rgba(239,32,36,0.18)]">
+          <div class="w-12 h-12 rounded-xl bg-red-100 dark:bg-red-900/20 flex items-center justify-center mb-4"
+            aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-nyxred" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-extrabold tracking-tight mb-3">Misión</h3>
+          <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed">Ofrecer soluciones integrales en
+            electricidad, instrumentación y comunicaciones que superen las expectativas de nuestros clientes,
+            promoviendo la innovación constante y la sustentabilidad.</p>
+        </div>
+        <div
+          class="group relative p-8 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/85 backdrop-blur-sm shadow-soft transition-all duration-250 hover:-translate-y-1 hover:border-nyxred/50 hover:shadow-[0_0_24px_rgba(239,32,36,0.18)]">
+          <div class="w-12 h-12 rounded-xl bg-red-100 dark:bg-red-900/20 flex items-center justify-center mb-4"
+            aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-nyxred" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M3.6 9a9 9 0 1 1 0 6" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-extrabold tracking-tight mb-3">Visión</h3>
+          <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed">Ser reconocidos como líderes en ingeniería
+            moderna, con impacto positivo en la industria y compromiso con un futuro más eficiente y responsable.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería (slider moderno con scroll-snap) -->
+    <section id="galeria"
+      class="scroll-mt-24 lg:scroll-mt-28 pt-16 lg:pt-24 pb-12 lg:pb-20 bg-neutral-50 dark:bg-neutral-900/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <header class="mb-6 flex items-end justify-between gap-4">
+          <div>
+            <h2 class="text-3xl font-bold">Galería de Trabajos</h2>
+            <p class="mt-2 text-neutral-600 dark:text-neutral-300">Casos reales y proyectos entregados.</p>
+          </div>
+          <div class="hidden sm:flex gap-2">
+            <button id="galPrev"
+              class="px-3 py-2 rounded border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              aria-label="Anterior">◀</button>
+            <button id="galNext"
+              class="px-3 py-2 rounded border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              aria-label="Siguiente">▶</button>
+          </div>
+        </header>
+        <div id="galWrapper" class="relative">
+          <div id="galeriaTrack" class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-4 scrollbar-hide"
+            aria-roledescription="carrusel">
+            <!-- JS poblará las tarjetas de proyectos -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Contacto -->
+    <section id="contacto" class="pt-12 lg:pt-20 pb-16 lg:pb-24 bg-neutral-50 dark:bg-neutral-900/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <header class="text-center mb-10">
+          <h2 class="text-3xl font-bold">Contacto</h2>
+          <p class="mt-3 text-neutral-600 dark:text-neutral-300">¿Listo para impulsar tu proyecto? Estamos aquí para
+            escucharte.</p>
+        </header>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article
+            class="group relative p-6 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/85 backdrop-blur-sm transition-all duration-250 hover:-translate-y-1 hover:border-nyxred/50 hover:shadow-[0_0_24px_rgba(239,32,36,0.18)]">
+            <div class="flex items-center gap-3 mb-2">
+              <span
+                class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 text-nyxred dark:bg-red-900/20"
+                aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-10.5z" />
+                </svg>
+              </span>
+              <h3 class="font-semibold">Nuestra oficina</h3>
+            </div>
+            <p class="text-neutral-700 dark:text-neutral-300">Carlos González 3166, Jardín del Sol, La Florida</p>
+          </article>
+
+          <article
+            class="group relative p-6 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/85 backdrop-blur-sm transition-all duration-250 hover:-translate-y-1 hover:border-nyxred/50 hover:shadow-[0_0_24px_rgba(239,32,36,0.18)]">
+            <div class="flex items-center gap-3 mb-2">
+              <span
+                class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 text-nyxred dark:bg-red-900/20"
+                aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M22 16.92v2a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.1 5.18 2 2 0 0 1 4.11 3h2a2 2 0 0 1 2 1.72c.12.9.32 1.77.6 2.6a2 2 0 0 1-.45 2.11L7.1 10.9a16 16 0 0 0 6 6l1.47-1.17a2 2 0 0 1 2.11-.45c.83.28 1.7.48 2.6.6A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </span>
+              <h3 class="font-semibold">WhatsApp</h3>
+            </div>
+            <p><a
+                href="https://wa.me/56934589015?text=Hola%20%F0%9F%98%8A%20gracias%20por%20escribir%20a%20Nyxis.%20%C2%BFC%C3%B3mo%20podemos%20ayudarte%3F"
+                class="text-nyxred underline underline-offset-4" target="_blank" rel="noopener">Escríbenos</a></p>
+          </article>
+
+          <article
+            class="group relative p-6 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/85 backdrop-blur-sm transition-all duration-250 hover:-translate-y-1 hover:border-nyxred/50 hover:shadow-[0_0_24px_rgba(239,32,36,0.18)]">
+            <div class="flex items-center gap-3 mb-2">
+              <span
+                class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 text-nyxred dark:bg-red-900/20"
+                aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7h18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" />
+                  <path d="M3 9l9 6 9-6" />
+                </svg>
+              </span>
+              <h3 class="font-semibold">Email</h3>
+            </div>
+            <p><a href="mailto:contacto@nyxis.cl" class="text-nyxred underline underline-offset-4" target="_blank"
+                rel="noopener">contacto@nyxis.cl</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer moderno -->
+  <footer
+    class="border-t border-neutral-200 dark:border-neutral-800 bg-gradient-to-b from-neutral-100/70 via-white to-nyxred/15 dark:from-neutral-900 dark:via-neutral-900/95 dark:to-nyxred/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="py-6 md:py-7 grid gap-3 md:grid-cols-2 items-center">
+        <p class="flex items-center gap-2 text-sm font-medium text-neutral-800 dark:text-neutral-100">
+          <span
+            class="inline-grid place-items-center h-6 w-6 rounded-md bg-nyxred text-white transition-transform duration-150 hover:scale-105"
+            aria-hidden="true">⚡</span>
+          © 2025 Nyxis Servicios e Ingeniería. Todos los derechos reservados.
+        </p>
+        <p class="flex items-center gap-2 justify-start md:justify-end text-sm text-neutral-600 dark:text-neutral-300">
+          <span aria-hidden="true">💡</span>
+          Diseño y desarrollo impulsado por la IA &amp;
+          <a href="https://portafolio-gus.netlify.app" target="_blank" rel="noopener"
+            class="underline decoration-nyxred/40 underline-offset-4 hover:text-neutral-900 dark:hover:text-neutral-100 hover:decoration-nyxred transition-colors">Gustavo
+            Arancibia</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/56934589015" target="_blank" rel="noopener"
+    class="fixed bottom-6 right-6 inline-flex items-center justify-center w-14 h-14 rounded-full bg-green-500 text-white shadow-soft hover:scale-[1.03] transition"
+    aria-label="Contactar por WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M.057 24l1.687-6.163A11.867 11.867 0 0 1 0 11.989C0 5.373 5.373 0 11.99 0S24 5.373 24 11.989 18.627 24 12.01 24c-2.042 0-3.944-.518-5.61-1.425L.057 24zM6.6 20.13c1.676.995 3.276 1.28 5.4 1.28 5.592 0 10.137-4.544 10.137-10.137 0-5.592-4.545-10.137-10.137-10.137C6.408 1.136 1.864 5.68 1.864 11.273c0 1.98.516 3.487 1.36 4.98l-.9 3.296 3.276-.91zm11.518-5.783c-.063-.104-.229-.166-.478-.29-.25-.125-1.47-.724-1.695-.806-.229-.083-.396-.125-.563.125-.166.25-.646.806-.792.972-.146.167-.292.188-.542.063-.25-.125-1.056-.39-2.012-1.242-.744-.663-1.245-1.48-1.392-1.73-.146-.25-.016-.386.109-.511.112-.112.25-.292.375-.438.125-.146.167-.25.25-.416.083-.167.042-.313-.02-.438-.063-.125-.563-1.356-.77-1.86-.2-.48-.404-.416-.563-.424l-.479-.009c-.167 0-.438.063-.667.313-.23.25-.875.854-.875 2.082 0 1.229.896 2.417 1.021 2.583.125.167 1.76 2.684 4.264 3.764.596.257 1.06.411 1.423.526.597.19 1.14.163 1.57.099.479-.071 1.47-.6 1.677-1.178.208-.583.208-1.083.146-1.187z" />
+    </svg>
+  </a>
+
+  <!-- Lightbox accesible de galería -->
+  <div id="lightbox" class="fixed inset-0 z-[60] hidden" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-label="Galería de imágenes" tabindex="-1">
+    <div id="lightboxBackdrop" class="absolute inset-0 bg-black/80"></div>
+    <div class="relative h-full w-full flex items-center justify-center p-4">
+      <div class="relative max-w-5xl w-full">
+        <button id="lbClose"
+          class="fixed top-4 right-4 z-[70] inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 dark:bg-neutral-800/90 text-neutral-900 dark:text-neutral-50 ring-1 ring-neutral-300/70 dark:ring-neutral-700 hover:bg-white dark:hover:bg-neutral-700"
+          aria-label="Cerrar">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <div class="bg-white dark:bg-neutral-900 rounded-xl overflow-hidden shadow-soft">
+          <div class="relative aspect-[16/9] bg-neutral-200 dark:bg-neutral-800">
+            <img id="lbImage" alt="" class="absolute inset-0 h-full w-full object-contain" />
+          </div>
+          <div class="flex items-center justify-between p-3">
+            <div class="text-sm text-neutral-700 dark:text-neutral-300 truncate">
+              <span id="lbProject" class="font-medium"></span>
+              <span id="lbCaption" class="opacity-80"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="lbPrev"
+                class="px-3 py-2 rounded border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                aria-label="Anterior">◀</button>
+              <button id="lbNext"
+                class="px-3 py-2 rounded border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                aria-label="Siguiente">▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Validación y alerts -->
+  <script src="https://cdn.jsdelivr.net/npm/zod@3/dist/zod.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

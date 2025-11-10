@@ -1,0 +1,6 @@
+
+/* Nyxis styles to complement Tailwind (keep minimal) */
+html:focus-within { scroll-behavior: smooth; }
+.nav-blur { backdrop-filter: saturate(180%) blur(10px); }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
