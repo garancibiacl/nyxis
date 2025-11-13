@@ -570,12 +570,82 @@
     <!-- Contacto -->
     <section id="contacto" class="pt-12 lg:pt-20 pb-16 lg:pb-24 bg-neutral-50 dark:bg-neutral-900/40">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <header class="text-center mb-10">
-          <h2 class="text-3xl font-bold">Contacto</h2>
+        <header class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-nyxred">Hablemos</p>
+          <h2 id="contactoTitulo" class="text-3xl font-bold mt-2" tabindex="-1">Contacto</h2>
           <p class="mt-3 text-neutral-600 dark:text-neutral-300">¿Listo para impulsar tu proyecto? Estamos aquí para
             escucharte.</p>
         </header>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div class="max-w-3xl mx-auto">
+          <form id="contactForm" novalidate
+            class="relative space-y-6 p-8 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/85 backdrop-blur-sm shadow-soft"
+            aria-labelledby="contactoTitulo">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="contactNombre" class="block text-sm font-medium text-neutral-800 dark:text-neutral-200">Nombre
+                  completo</label>
+                <input type="text" id="contactNombre" name="nombre" required minlength="3" autocomplete="name"
+                  class="mt-2 w-full rounded-2xl border border-neutral-300 dark:border-neutral-700 bg-white/70 dark:bg-neutral-900/60 px-4 py-3 text-base text-neutral-900 dark:text-neutral-50 placeholder:text-neutral-400 focus:border-nyxred focus:ring-2 focus:ring-nyxred/20 transition"
+                  aria-describedby="contactNombreError" aria-invalid="false" />
+                <p id="contactNombreError" class="mt-2 text-sm text-red-600 dark:text-red-400 min-h-[1.25rem]"
+                  role="status"></p>
+              </div>
+              <div>
+                <label for="contactEmail" class="block text-sm font-medium text-neutral-800 dark:text-neutral-200">Correo
+                  electrónico</label>
+                <input type="email" id="contactEmail" name="email" required autocomplete="email"
+                  class="mt-2 w-full rounded-2xl border border-neutral-300 dark:border-neutral-700 bg-white/70 dark:bg-neutral-900/60 px-4 py-3 text-base text-neutral-900 dark:text-neutral-50 placeholder:text-neutral-400 focus:border-nyxred focus:ring-2 focus:ring-nyxred/20 transition"
+                  aria-describedby="contactEmailError" aria-invalid="false" />
+                <p id="contactEmailError" class="mt-2 text-sm text-red-600 dark:text-red-400 min-h-[1.25rem]"
+                  role="status"></p>
+              </div>
+              <div class="md:col-span-2">
+                <label for="contactTelefono"
+                  class="block text-sm font-medium text-neutral-800 dark:text-neutral-200">Teléfono (opcional)</label>
+                <input type="tel" id="contactTelefono" name="telefono" inputmode="tel" autocomplete="tel"
+                  class="mt-2 w-full rounded-2xl border border-neutral-300 dark:border-neutral-700 bg-white/70 dark:bg-neutral-900/60 px-4 py-3 text-base text-neutral-900 dark:text-neutral-50 placeholder:text-neutral-400 focus:border-nyxred focus:ring-2 focus:ring-nyxred/20 transition"
+                  aria-describedby="contactTelefonoError" aria-invalid="false" />
+                <p id="contactTelefonoError" class="mt-2 text-sm text-red-600 dark:text-red-400 min-h-[1.25rem]"
+                  role="status"></p>
+              </div>
+            </div>
+
+            <div>
+              <label for="contactMensaje" class="block text-sm font-medium text-neutral-800 dark:text-neutral-200">Mensaje</label>
+              <textarea id="contactMensaje" name="mensaje" required minlength="10" rows="5"
+                class="mt-2 w-full rounded-2xl border border-neutral-300 dark:border-neutral-700 bg-white/70 dark:bg-neutral-900/60 px-4 py-3 text-base text-neutral-900 dark:text-neutral-50 placeholder:text-neutral-400 focus:border-nyxred focus:ring-2 focus:ring-nyxred/20 transition resize-none"
+                aria-describedby="contactMensajeError" aria-invalid="false"></textarea>
+              <p id="contactMensajeError" class="mt-2 text-sm text-red-600 dark:text-red-400 min-h-[1.25rem]"
+                role="status"></p>
+            </div>
+
+            <div class="hidden" aria-hidden="true">
+              <label for="contactEmpresa">Empresa</label>
+              <input type="text" id="contactEmpresa" name="empresa" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <p class="text-sm text-neutral-500 dark:text-neutral-400">Respondemos en menos de 24 horas hábiles. Tus datos
+                se almacenan de forma segura.</p>
+              <button type="submit" id="contactSubmit"
+                class="relative inline-flex items-center justify-center rounded-2xl bg-nyxred px-6 py-3 font-semibold text-white shadow-soft hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-nyxred disabled:opacity-70 disabled:cursor-not-allowed transition"
+                data-default-text="Enviar" data-loading-text="Enviando…">
+                <span class="inline-flex items-center gap-2">
+                  <svg class="spinner hidden h-5 w-5 animate-spin motion-reduce:animate-none text-white" viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor"
+                      d="M4 12a8 8 0 018-8v4l3-3-3-3v4a12 12 0 00-12 12h4z"></path>
+                  </svg>
+                  <span class="btn-text">Enviar</span>
+                </span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <article
             class="group relative p-6 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/85 backdrop-blur-sm transition-all duration-250 hover:-translate-y-1 hover:border-nyxred/50 hover:shadow-[0_0_24px_rgba(239,32,36,0.18)]">
             <div class="flex items-center gap-3 mb-2">
@@ -704,7 +774,6 @@
   </div>
 
   <!-- Validación y alerts -->
-  <script src="https://cdn.jsdelivr.net/npm/zod@3/dist/zod.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="assets/js/main.js"></script>
 </body>

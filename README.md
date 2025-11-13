@@ -37,6 +37,43 @@ Sitio web corporativo moderno y accesible para presentar los servicios de Nyxis 
   - Backend con Helmet, CORS restrictivo y Rate Limiting.
   - Sanitización de contenido antes de envío de correo.
 
+## 📝 Guía Rápida · Formulario PHP en HostGator
+
+1. **Base de datos**
+   - En cPanel ejecuta *MySQL Database Wizard*:
+     - BD: `nyxis_site` (queda como `USUARIOHOSTING_nyxis_site`).
+     - Usuario: `nyxis_app` + contraseña robusta.
+     - Permisos: `SELECT`, `INSERT` (opcional `UPDATE`). No uses `ALL PRIVILEGES`.
+   - En phpMyAdmin, elige la BD y corre:
+     ```sql
+     CREATE TABLE leads (
+       id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+       nombre VARCHAR(120) NOT NULL,
+       email VARCHAR(180) NOT NULL,
+       telefono VARCHAR(40) NULL,
+       mensaje TEXT NOT NULL,
+       ip VARCHAR(45) NULL,
+       user_agent VARCHAR(255) NULL,
+       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+       INDEX (email),
+       INDEX (created_at)
+     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+     ```
+2. **Credenciales seguras**
+   - Crea el directorio `/home/USUARIO/secure/` (fuera de `public_html`).
+   - Copia `secure/nyxis-db.php`, actualiza `dsn`, `user` y `pass`, y sube el archivo allí.
+3. **Endpoint**
+   - Sube `public_html/api/contact.php`. Queda accesible en `https://nyxis.cl/api/contact.php`.
+   - El endpoint permite solo `POST` y restringe CORS a `https://nyxis.cl`.
+4. **Frontend**
+   - Verifica que `index.html`, `assets/` y `public_html/api/` estén en `public_html/`.
+   - El formulario usa `fetch('/api/contact.php')`, validación en `assets/js/main.js` e integra SweetAlert2.
+5. **Pruebas**
+   - Completa el formulario con datos reales → debe mostrar SweetAlert de éxito y crear un registro en `leads`.
+   - Prueba errores (email inválido, mensaje corto) → se muestran mensajes inline sin enviar la petición.
+   - Desde consola: `curl -i -X POST https://nyxis.cl/api/contact.php -H "Content-Type: application/json" -d '{"nombre":"Test","email":"foo@bar.cl","telefono":"123456789","mensaje":"Hola mundo desde CLI"}'`.
+   - Revisa phpMyAdmin (`SELECT * FROM leads ORDER BY id DESC LIMIT 5;`) para confirmar inserciones.
+
 ## 🧱 Estructura del Proyecto
 
 ```
@@ -48,6 +85,11 @@ nyxis-landing/
 │  ├─ gallery/
 │  └─ js/
 │     └─ main.js
+├─ public_html/
+│  └─ api/
+│     └─ contact.php
+├─ secure/
+│  └─ nyxis-db.php
 ├─ server/
 │  ├─ .env.example
 │  ├─ package.json
@@ -60,8 +102,8 @@ nyxis-landing/
 
 - **Frontend**: HTML5, Tailwind CSS (CDN), JavaScript Vanilla
 - **Accesibilidad**: ARIA, `prefers-reduced-motion`, foco gestionado
-- **Validación (FE)**: Zod (vía CDN)
-- **Backend**: Node.js, Express, Helmet, CORS, express-rate-limit, Nodemailer
+- **Validación (FE)**: JavaScript Vanilla (sin dependencias)
+- **Backend**: PHP 8 + PDO (HostGator) y microservicio Node.js (opcional) para escenarios SMTP avanzados
 
 ## 🚀 Puesta en Marcha
 
@@ -110,7 +152,7 @@ npx serve -l 5173 .
 - **Scroll a Galería**: el botón `#btnHeroGaleria` hace scroll suave a `#galeria` (ver `assets/js/main.js`).
 - **Gradiente del Hero**: overlay con `pointer-events-none z-0`; contenido con `relative z-10` para evitar bloqueo de clics.
 - **Galería**: definida en `assets/js/main.js` dentro del arreglo `projects` con rutas a imágenes.
-- **Validación de Formulario**: `assets/js/main.js` usa Zod (cliente) y backend revalida con Zod (servidor).
+- **Validación de Formulario**: `assets/js/main.js` valida con JavaScript vanilla y el backend (PHP/PDO) revalida antes de insertar en MySQL.
 
 ## 🧭 Guía de Estilo
 

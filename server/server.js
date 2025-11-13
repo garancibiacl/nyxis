@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
 import nodemailer from 'nodemailer';
+import mysql from 'mysql2/promise';
 import { z } from 'zod';
 
 const app = express();
@@ -46,11 +47,47 @@ const limiter = rateLimit({
 app.use('/api/contact', limiter);
 
 // Zod schema
+const phoneRegex = /^[+0-9 ()-]{7,40}$/;
 const schema = z.object({
   nombre: z.string().min(2).max(80).regex(/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]+$/u),
   email: z.string().email(),
+  telefono: z
+    .string()
+    .trim()
+    .max(40)
+    .refine(val => !val || phoneRegex.test(val), 'telefono_invalido')
+    .optional()
+    .default(''),
   mensaje: z.string().min(10).max(2000)
 });
+
+let mysqlPool = null;
+function getPool() {
+  if (mysqlPool) return mysqlPool;
+  const {
+    DB_HOST,
+    DB_PORT,
+    DB_NAME,
+    DB_USER,
+    DB_PASS,
+    DB_SSL
+  } = process.env;
+  if (!DB_HOST || !DB_NAME || !DB_USER || !DB_PASS) {
+    console.warn('MySQL credentials missing, skipping DB inserts');
+    return null;
+  }
+  mysqlPool = mysql.createPool({
+    host: DB_HOST,
+    port: Number(DB_PORT || 3306),
+    database: DB_NAME,
+    user: DB_USER,
+    password: DB_PASS,
+    waitForConnections: true,
+    connectionLimit: Number(process.env.DB_POOL || 5),
+    ssl: DB_SSL === 'true' ? { rejectUnauthorized: false } : undefined,
+  });
+  return mysqlPool;
+}
 
 // Nodemailer transporter (Office 365)
 function createTransport(){
@@ -80,7 +117,7 @@ app.post('/api/contact', async (req, res) => {
     if (!parsed.success) {
       return res.status(400).json({ ok: false, error: 'invalid_payload' });
     }
-    const { nombre, email, mensaje } = parsed.data;
+    const { nombre, email, telefono, mensaje } = parsed.data;
 
     const transporter = createTransport();
 
@@ -107,6 +144,15 @@ app.post('/api/contact', async (req, res) => {
       replyTo: email
     });
 
+    await persistLead({
+      nombre,
+      email,
+      telefono: telefono || null,
+      mensaje,
+      ip: getClientIp(req),
+      userAgent: String(req.headers['user-agent'] || '').slice(0, 255)
+    });
+
     return res.json({ ok: true });
   } catch (err) {
     console.error('contact_error', err?.message || err);
@@ -131,4 +177,34 @@ function escapeHtml(str=''){
     .replaceAll('>','&gt;')
     .replaceAll('"','&quot;')
     .replaceAll("'",'&#39;');
+}
+
+async function persistLead(payload) {
+  const pool = getPool();
+  if (!pool) return;
+  try {
+    await pool.execute(
+      `INSERT INTO leads (nombre, email, telefono, mensaje, ip, user_agent)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [
+        payload.nombre,
+        payload.email,
+        payload.telefono || null,
+        payload.mensaje,
+        payload.ip || null,
+        payload.userAgent || null
+      ]
+    );
+  } catch (error) {
+    console.error('db_insert_error', error?.message || error);
+  }
+}
+
+function getClientIp(req) {
+  const header =
+    req.headers['cf-connecting-ip'] ||
+    req.headers['x-forwarded-for'] ||
+    req.headers['x-real-ip'];
+  if (header) return String(header).split(',')[0].trim();
+  return req.ip || req.socket?.remoteAddress || null;
 }

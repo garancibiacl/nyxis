@@ -964,126 +964,287 @@ if (lbPrev)
   }
 })();
 
-// Validación de formulario de contacto (Zod + SweetAlert2)
-(function () {
+function initContactForm() {
   var form = document.getElementById("contactForm");
   if (!form) return;
-  var iNombre = document.getElementById("nombre");
-  var iEmail = document.getElementById("email");
-  var iMensaje = document.getElementById("mensaje");
-  var bEnviar = document.getElementById("btnEnviar");
-  var eNombre = document.getElementById("err-nombre");
-  var eEmail = document.getElementById("err-email");
-  var eMensaje = document.getElementById("err-mensaje");
-  var z = window.z || window.Zod || window.zod;
-  if (!z) return;
-  var nameRegex = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]+$/u;
-  var schema = z.object({
-    nombre: z
-      .string()
-      .min(2, "Debe tener al menos 2 caracteres")
-      .max(80, "Máximo 80 caracteres")
-      .regex(nameRegex, "Solo letras y espacios"),
-    email: z.string().email("Email inválido"),
-    mensaje: z
-      .string()
-      .min(10, "Debe tener al menos 10 caracteres")
-      .max(2000, "Máximo 2000 caracteres"),
-  });
-  function setErr(input, el, msg) {
-    if (!el) return;
-    if (msg) {
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      if (input) input.setAttribute("aria-invalid", "true");
-    } else {
-      el.textContent = "";
-      el.classList.add("hidden");
-      if (input) input.removeAttribute("aria-invalid");
+
+  var fields = {
+    nombre: {
+      input: document.getElementById("contactNombre"),
+      error: document.getElementById("contactNombreError"),
+      min: 3,
+      max: 120,
+    },
+    email: {
+      input: document.getElementById("contactEmail"),
+      error: document.getElementById("contactEmailError"),
+      max: 180,
+    },
+    telefono: {
+      input: document.getElementById("contactTelefono"),
+      error: document.getElementById("contactTelefonoError"),
+      max: 40,
+    },
+    mensaje: {
+      input: document.getElementById("contactMensaje"),
+      error: document.getElementById("contactMensajeError"),
+      min: 10,
+      max: 2000,
+    },
+  };
+
+  var submitBtn = document.getElementById("contactSubmit");
+  var btnSpinner = submitBtn ? submitBtn.querySelector(".spinner") : null;
+  var btnText = submitBtn ? submitBtn.querySelector(".btn-text") : null;
+  var honeypot = document.getElementById("contactEmpresa");
+  var focusTarget = document.getElementById("contactoTitulo");
+  var emailRegex =
+    /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i;
+  var phoneRegex = /^[+0-9 ()-]{7,40}$/;
+  var submitting = false;
+
+  function setError(key, message) {
+    var field = fields[key];
+    if (!field) return;
+    if (field.error) {
+      field.error.textContent = message || "";
     }
-  }
-  function clearAll() {
-    setErr(iNombre, eNombre, "");
-    setErr(iEmail, eEmail, "");
-    setErr(iMensaje, eMensaje, "");
-  }
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    clearAll();
-    var data = {
-      nombre: ((iNombre && iNombre.value) || "").trim(),
-      email: ((iEmail && iEmail.value) || "").trim(),
-      mensaje: ((iMensaje && iMensaje.value) || "").trim(),
-    };
-    var parsed = schema.safeParse(data);
-    if (!parsed.success) {
-      var first = null;
-      for (var i = 0; i < parsed.error.issues.length; i++) {
-        var it = parsed.error.issues[i];
-        if (it.path && it.path[0] === "nombre") {
-          setErr(iNombre, eNombre, it.message);
-          if (!first) first = iNombre;
-        }
-        if (it.path && it.path[0] === "email") {
-          setErr(iEmail, eEmail, it.message);
-          if (!first) first = iEmail;
-        }
-        if (it.path && it.path[0] === "mensaje") {
-          setErr(iMensaje, eMensaje, it.message);
-          if (!first) first = iMensaje;
-        }
+    if (field.input) {
+      if (message) {
+        field.input.setAttribute("aria-invalid", "true");
+      } else {
+        field.input.setAttribute("aria-invalid", "false");
       }
-      if (first)
-        try {
-          first.focus({ preventScroll: true });
-        } catch (_) {
-          first.focus();
-        }
-      return;
     }
-    if (bEnviar) {
-      bEnviar.disabled = true;
-      bEnviar.textContent = "Enviando…";
+  }
+
+  function clearErrors() {
+    for (var key in fields) {
+      if (Object.prototype.hasOwnProperty.call(fields, key)) {
+        setError(key, "");
+      }
     }
-    fetch(form.getAttribute("action") || "/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(parsed.data),
-      credentials: "same-origin",
-    })
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json().catch(function () {
-          return {};
-        });
-      })
-      .then(function () {
-        if (window.Swal) {
-          window.Swal.fire({
-            icon: "success",
-            title: "¡Mensaje enviado!",
-            text: "Te contactaremos a la brevedad.",
-            confirmButtonColor: "#ef2024",
-          });
-        }
-        form.reset();
-        clearAll();
-      })
-      .catch(function () {
-        if (window.Swal) {
-          window.Swal.fire({
-            icon: "error",
-            title: "No se pudo enviar",
-            text: "Intenta nuevamente más tarde o escríbenos a contacto@nyxis.cl",
-            confirmButtonColor: "#ef2024",
-          });
-        }
-      })
-      .finally(function () {
-        if (bEnviar) {
-          bEnviar.disabled = false;
-          bEnviar.textContent = "Enviar";
-        }
+  }
+
+  function getValue(field) {
+    if (!field.input) return "";
+    return (field.input.value || "").trim();
+  }
+
+  function getPayload() {
+    return {
+      nombre: getValue(fields.nombre),
+      email: getValue(fields.email),
+      telefono: getValue(fields.telefono),
+      mensaje: getValue(fields.mensaje),
+    };
+  }
+
+  function validate() {
+    var data = getPayload();
+    var hasErrors = false;
+
+    if (!data.nombre || data.nombre.length < fields.nombre.min) {
+      setError("nombre", "Ingresa tu nombre (mínimo " + fields.nombre.min + " caracteres).");
+      hasErrors = true;
+    } else if (data.nombre.length > fields.nombre.max) {
+      setError("nombre", "El nombre no puede superar " + fields.nombre.max + " caracteres.");
+      hasErrors = true;
+    } else {
+      setError("nombre", "");
+    }
+
+    if (!data.email || !emailRegex.test(data.email)) {
+      setError("email", "Ingresa un correo válido.");
+      hasErrors = true;
+    } else if (data.email.length > fields.email.max) {
+      setError("email", "El correo es demasiado largo.");
+      hasErrors = true;
+    } else {
+      setError("email", "");
+    }
+
+    if (data.telefono) {
+      if (!phoneRegex.test(data.telefono)) {
+        setError(
+          "telefono",
+          "El teléfono solo puede contener números, espacios y + ( ) -."
+        );
+        hasErrors = true;
+      } else if (data.telefono.length > fields.telefono.max) {
+        setError("telefono", "El teléfono es demasiado largo.");
+        hasErrors = true;
+      } else {
+        setError("telefono", "");
+      }
+    } else {
+      setError("telefono", "");
+    }
+
+    if (!data.mensaje || data.mensaje.length < fields.mensaje.min) {
+      setError(
+        "mensaje",
+        "Cuéntanos más detalles (mínimo " + fields.mensaje.min + " caracteres)."
+      );
+      hasErrors = true;
+    } else if (data.mensaje.length > fields.mensaje.max) {
+      setError(
+        "mensaje",
+        "El mensaje no puede superar " + fields.mensaje.max + " caracteres."
+      );
+      hasErrors = true;
+    } else {
+      setError("mensaje", "");
+    }
+
+    return { data: data, hasErrors: hasErrors };
+  }
+
+  function setLoading(state) {
+    if (!submitBtn) return;
+    submitBtn.disabled = state;
+    submitBtn.setAttribute("aria-busy", state ? "true" : "false");
+    if (btnText) {
+      btnText.textContent = state
+        ? submitBtn.getAttribute("data-loading-text") || "Enviando…"
+        : submitBtn.getAttribute("data-default-text") || "Enviar";
+    }
+    if (btnSpinner) {
+      if (state) btnSpinner.classList.remove("hidden");
+      else btnSpinner.classList.add("hidden");
+    }
+  }
+
+  function showAlert(type, message) {
+    if (!window.Swal) return;
+    if (type === "success") {
+      window.Swal.fire({
+        icon: "success",
+        title: "¡Gracias!",
+        text: message,
+        confirmButtonColor: "#ef2024",
       });
+    } else {
+      window.Swal.fire({
+        icon: "error",
+        title: "Ups, algo pasó",
+        text: message,
+        confirmButtonColor: "#ef2024",
+      });
+    }
+  }
+
+  Object.keys(fields).forEach(function (key) {
+    var input = fields[key].input;
+    if (!input) return;
+    input.addEventListener("input", function () {
+      if (fields[key].error && fields[key].error.textContent) {
+        validate();
+      }
+    });
   });
-})();
+
+  form.addEventListener(
+    "submit",
+    function (event) {
+      event.preventDefault();
+      if (submitting) return;
+
+      clearErrors();
+      var result = validate();
+      if (result.hasErrors) {
+        var firstInvalid = null;
+        Object.keys(fields).some(function (key) {
+          if (
+            fields[key].input &&
+            fields[key].input.getAttribute("aria-invalid") === "true"
+          ) {
+            firstInvalid = fields[key].input;
+            return true;
+          }
+          return false;
+        });
+        if (firstInvalid) {
+          try {
+            firstInvalid.focus({ preventScroll: true });
+          } catch (_) {
+            firstInvalid.focus();
+          }
+        }
+        return;
+      }
+
+      if (honeypot && honeypot.value.trim() !== "") {
+        form.reset();
+      }
+
+      submitting = true;
+      setLoading(true);
+
+      // Determine API endpoint: use production PHP when running locally
+      var apiUrl = (function () {
+        try {
+          var host = String(window.location.hostname || "");
+          if (/nyxis\.cl$/i.test(host)) {
+            return "/api/send.php";
+          }
+        } catch (e) {}
+        return "https://nyxis.cl/api/send.php";
+      })();
+
+      var formBody = new URLSearchParams();
+      Object.keys(result.data).forEach(function (k) {
+        if (result.data[k] != null) formBody.append(k, String(result.data[k]));
+      });
+
+      fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: formBody.toString(),
+      })
+        .then(function (res) {
+          if (res.status === 422) {
+            return res.json().then(function (body) {
+              if (body && body.errors) {
+                Object.keys(body.errors).forEach(function (key) {
+                  setError(key, body.errors[key]);
+                });
+              }
+              throw new Error("validation");
+            });
+          }
+          if (!res.ok) throw new Error("http");
+          return res.json();
+        })
+        .then(function (body) {
+          if (!body || !body.ok) throw new Error("api");
+          form.reset();
+          clearErrors();
+          showAlert(
+            "success",
+            "¡Gracias! Recibimos tu solicitud. Te contactaremos a la brevedad con la cotización."
+          );
+          if (focusTarget) {
+            try {
+              focusTarget.focus({ preventScroll: prefersReduced });
+            } catch (_) {
+              focusTarget.focus();
+            }
+          }
+        })
+        .catch(function () {
+          showAlert(
+            "error",
+            "Intenta de nuevo o escribe a contacto@nyxis.cl si el problema continúa."
+          );
+        })
+        .finally(function () {
+          submitting = false;
+          setLoading(false);
+        });
+    },
+    { passive: false }
+  );
+}
+
+initContactForm();
